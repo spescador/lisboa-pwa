@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lisboa en tu oído</title>
+  <meta name="description" content="Guía breve con audio de los principales sitios turísticos de Lisboa." />
+  <meta name="theme-color" content="#0f1220">
+
+  <!-- iOS / Apple meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Lisboa en tu oído</h1>
+      <p class="lead">Pulsar ▶ para escuchar una breve explicación de cada lugar destacado.</p>
+      <div class="controls">
+        <button id="stopAll" class="btn ghost" aria-label="Detener todas las locuciones">⏹ Detener todo</button>
+        <label class="rate">
+          Velocidad
+          <input id="rate" type="range" min="0.7" max="1.4" step="0.1" value="1.0" />
+          <span id="rateVal">1.0x</span>
+        </label>
+      </div>
+      <p class="note" role="note">
+        La voz se genera en tu dispositivo con <abbr title="Aplicación de síntesis de voz del navegador">speechSynthesis</abbr>.
+        En iPhone/iPad funciona tras pulsar un botón (no se permite reproducción automática).
+        Para añadir esta guía a tu pantalla de inicio: <em>Compartir → Añadir a pantalla de inicio</em>.
+      </p>
+      <noscript><p class="note">Esta guía requiere JavaScript para funcionar.</p></noscript>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <!-- Cards -->
+    <article class="card" data-title="Torre de Belém" data-text="La Torre de Belém, construida a comienzos del siglo dieciséis, es el icono manuelino de Lisboa. Vigilaba la entrada al Tajo y celebraba la Era de los Descubrimientos. Fíjate en los cordajes esculpidos, las garitas y la logia renacentista. Desde el exterior, al atardecer, la piedra caliza toma un tono dorado precioso. Está junto al Monumento a los Descubrimientos y al Monasterio de los Jerónimos, por lo que puedes combinar las visitas en el barrio de Belém.">
+      <h2>Torre de Belém</h2>
+      <p>Fortaleza del siglo XVI y símbolo de la Era de los Descubrimientos, a orillas del Tajo.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación de la Torre de Belém">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Monasterio de los Jerónimos" data-text="El Monasterio de los Jerónimos, Patrimonio de la Humanidad, es la obra cumbre del estilo manuelino. El claustro, delicado y luminoso, combina motivos náuticos con símbolos reales. En la iglesia descansan Vasco da Gama y Luís de Camões. Si vas por la mañana, entra primero al claustro para evitar colas y reserva tiempo para admirar la portada sur, ricamente decorada.">
+      <h2>Monasterio de los Jerónimos</h2>
+      <p>Joyas manuelinas, claustro espectacular y tumbas de figuras clave de Portugal.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación del Monasterio de los Jerónimos">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Alfama y Castelo de São Jorge" data-text="Alfama es el barrio más antiguo de Lisboa, laberinto de callejuelas, patios y miradores. Camina sin prisa, escucha el fado que sale de las casas y sube al Castelo de São Jorge para una panorámica de la Baixa y del estuario. Madruga para disfrutarlo con menos gente, y baja luego hacia la Sé, la catedral románica.">
+      <h2>Alfama & Castelo de São Jorge</h2>
+      <p>Calles medievales, fado y el castillo con una de las mejores vistas de la ciudad.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación de Alfama y Castelo de São Jorge">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Baixa y Praça do Comércio" data-text="La Baixa es el corazón pombalino reconstruido tras el terremoto de mil setecientos cincuenta y cinco. Sus avenidas ortogonales desembocan en la grandiosa Praça do Comércio, abierta al río. Cruza el Arco da Rua Augusta para ver el damero urbano desde arriba y pasea por la Rua Augusta y la Praça do Rossio. Es una zona perfecta para entender la Lisboa ilustrada y racionalista.">
+      <h2>Baixa & Praça do Comércio</h2>
+      <p>Centro pombalino, Arco da Rua Augusta y la gran plaza fluvial.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación de Baixa y Praça do Comércio">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Elevador de Santa Justa" data-text="El Elevador de Santa Justa, de hierro remachado y estilo neogótico, conecta la Baixa con el Chiado. Fue diseñado por Raoul Mesnier de Ponsard, discípulo de Eiffel. Aunque suele tener cola, su mirador ofrece una vista magnífica sobre el castillo, el río y los tejados de la Baixa. Como alternativa gratuita, accede al mirador por las ruinas del Convento do Carmo.">
+      <h2>Elevador de Santa Justa</h2>
+      <p>Ascensor histórico con estructura de hierro y mirador panorámico.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación del Elevador de Santa Justa">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Bairro Alto y miradores" data-text="El Bairro Alto despierta al atardecer con bares, restaurantes y pequeñas galerías. Entre subida y bajada, no te pierdas los miradores: São Pedro de Alcântara, Santa Catarina y Portas do Sol, cada uno con su propia perspectiva del Tajo y las colinas. Es una zona ideal para cenar y después escuchar fado en el cercano Chiado.">
+      <h2>Bairro Alto & Miradores</h2>
+      <p>Ambiente nocturno y miradores clásicos para ver Lisboa desde sus colinas.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación de Bairro Alto y miradores">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Tranvía 28" data-text="La línea 28 recorre una ruta perfecta para una primera toma de contacto con Lisboa: desde Martim Moniz sube por la Graça, atraviesa Alfama, la Sé y la Baixa, y asciende hacia el Chiado y el Estrela. Sube temprano o en horas valle, y vigila tus pertenencias: es popular y puede ir muy lleno.">
+      <h2>Tranvía 28</h2>
+      <p>El recorrido clásico en tranvía amarillo por colinas y barrios históricos.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación del Tranvía 28">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="LX Factory" data-text="LX Factory ocupa una antigua zona industrial bajo el puente 25 de Abril. Hoy es un polo creativo con librerías, cafeterías, diseño y murales. La librería Ler Devagar es un icono del lugar. Los domingos se organiza un mercado al aire libre. Es perfecto para un plan relajado tras visitar Belém.">
+      <h2>LX Factory</h2>
+      <p>Antiguas fábricas convertidas en espacio creativo con tiendas, arte y cafés.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación de LX Factory">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Parque das Nações y Oceanário" data-text="El Parque das Nações, legado de la Expo 98, ofrece paseos junto al río, arquitectura contemporánea y el excelente Oceanário de Lisboa, uno de los mejores acuarios de Europa. Es una zona llana ideal para ir con niños, con telecabina, zonas de juegos y restauración variada.">
+      <h2>Parque das Nações & Oceanário</h2>
+      <p>Arquitectura moderna, paseo fluvial y uno de los mejores acuarios de Europa.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación del Parque das Nações y el Oceanário">▶ Reproducir</button>
+      </div>
+    </article>
+
+    <article class="card" data-title="Fado en Lisboa" data-text="El fado es la banda sonora de la ciudad. Busca casas de fado en Alfama, Mouraria o el Chiado. Empieza con repertorio clásico y escucha en silencio: los músicos lo agradecerán. Si vas con peques, reserva el primer turno y evita los más turísticos para una experiencia más auténtica.">
+      <h2>Fado en Lisboa</h2>
+      <p>Música tradicional portuguesa para una noche íntima y muy lisboeta.</p>
+      <div class="actions">
+        <button class="btn speak" aria-label="Reproducir explicación sobre el fado">▶ Reproducir</button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Hecho con ❤️ para descubrir Lisboa. Texto y locución generada en el navegador. Funciona sin conexión una vez abierta al menos una vez.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
